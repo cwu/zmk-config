@@ -10,11 +10,12 @@
 #include <dt-bindings/zmk/outputs.h>
 
 
-#define DEFAULT   0
-#define RAISE     1
-#define MOD_MOVE  2
-#define WINDOW    3
-#define CONFIG    4
+#define DEFAULT       0
+#define RAISE         1
+#define MOD_MOVE      2
+#define MOD_MOVE_GUI  3
+#define WINDOW        4
+#define CONFIG        5
 
 #define kpLCA(keycode) &kp LC(LA(keycode))
 #define kpLCAG(keycode) &kp LC(LA(LG(keycode)))
@@ -40,6 +41,13 @@
                     #binding-cells = <0>;
                     tapping-term-ms = <200>;
                     bindings = <&sk LSHIFT>, <&caps_word>;
+           };
+           sl_mod_move: sticky_layer_double_tap_gui {
+                    compatible = "zmk,behavior-tap-dance";
+                    label = "STICKY_LAYER_DOUBLE_TAP_MOD_MOVE_GUI";
+                    #binding-cells = <0>;
+                    tapping-term-ms = <400>;
+                    bindings = <&sl MOD_MOVE>, <&sl MOD_MOVE_GUI>;
            };
            sl_to_raise: sticky_layer_to_layer_raise {
                     compatible = "zmk,behavior-tap-dance";
@@ -88,7 +96,7 @@
      &kp TAB    &kp Q &kp W &kp E &kp R &kp T   &kp Y &kp U &kp I      &kp O    &kp P    &kp BSPC
      &kp ESC    &kp A &kp S &kp D &kp F &kp G   &kp H &kp J &kp K      &kp L    &kp SEMI &kp SQT
      &kp LSHIFT &kp Z &kp X &kp C &kp V &kp B   &kp N &kp M &kp COMMA  &kp DOT  &kp FSLH &sk LALT
-             &sl MOD_MOVE &kp SPACE &shift_cw   &kp RET &sl_to_raise &sk RCTRL
+             &sl_mod_move &kp SPACE &shift_cw   &kp RET &sl_to_raise &sk RCTRL
                         >;
                 };
 
@@ -111,6 +119,16 @@
 &kp LG(TAB)     &kp ESC   &kp LG(W)  &kp LS(LG(N3)) &kp LS(LG(N4)) &kp LG(T)      &kp CARET &kp LS(LG(U)) &none  &none     &kp BSPC   &trans
 &kp LG(LS(TAB)) &kp LG(A) &sk LCTRL  &sk LALT       &sk LGUI       &none          &kp LEFT  &kp DOWN      &kp UP &kp RIGHT &kp RET    &kp LG(GRAVE)
 &trans          &kp LG(Z) &kp LG(X)  &kp LG(C)      &kp LG(V)      &none          &kp LG(N) &none         &none  &kp GT    &to WINDOW &trans
+                    &sk LGUI &to DEFAULT &trans       &trans  &mo CONFIG &sk LALT
+                        >;
+                };
+
+                // same as mod_move_layer, but every plain keycode gets LG() added
+                mod_move_gui_layer {
+                        bindings = <
+&kp LG(TAB)     &kp LG(ESC) &kp LG(W)  &kp LS(LG(N3)) &kp LS(LG(N4)) &kp LG(T)   &kp LG(CARET) &kp LS(LG(U))  &none     &none         &kp LG(BSPC) &trans
+&kp LG(LS(TAB)) &kp LG(A)   &sk LCTRL  &sk LALT       &sk LGUI       &none       &kp LG(LEFT)  &kp LG(DOWN)   &kp LG(UP) &kp LG(RIGHT) &kp LG(RET)  &kp LG(GRAVE)
+&trans          &kp LG(Z)   &kp LG(X)  &kp LG(C)      &kp LG(V)      &none       &kp LG(N)     &none          &none     &kp LG(GT)    &to WINDOW   &trans
                     &sk LGUI &to DEFAULT &trans       &trans  &mo CONFIG &sk LALT
                         >;
                 };

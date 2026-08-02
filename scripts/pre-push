@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Optional git hook: kick off a background firmware download for whatever is
+# being pushed. Install with:
+#
+#   ln -sf ../../scripts/pre-push .git/hooks/pre-push
+#
+# Git has no post-push hook, so this fires just before the push completes and
+# fetch-firmware.sh polls until the run shows up. Progress lands in
+# firmware/fetch.log; the push itself is never blocked.
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+log_dir="${ZMK_FIRMWARE_DIR:-$repo_root/firmware}"
+
+while read -r _local_ref local_sha _remote_ref _remote_sha; do
+  # All-zero sha means a branch deletion; nothing to build.
+  case "$local_sha" in
+    *[!0]*) ;;
+    *) continue ;;
+  esac
+
+  mkdir -p "$log_dir"
+  nohup "$repo_root/scripts/fetch-firmware.sh" "$local_sha" \
+    >"$log_dir/fetch.log" 2>&1 &
+  echo "Firmware download running in background -> $log_dir/fetch.log"
+  break
+done
+
+exit 0
