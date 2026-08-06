@@ -117,7 +117,7 @@
                 mod_move_layer {
                         bindings = <
 &kp LG(TAB)     &kp ESC   &kp LG(W)  &kp LS(LG(N3)) &kp LS(LG(N4)) &kp LG(T)      &kp CARET &kp LS(LG(U)) &none  &none     &kp BSPC   &trans
-&kp LG(LS(TAB)) &kp LG(A) &sk LCTRL  &sk LALT       &sk LGUI       &none          &kp LEFT  &kp DOWN      &kp UP &kp RIGHT &kp RET    &kp LG(GRAVE)
+&trans          &kp LG(A) &sk LCTRL  &sk LALT       &sk LGUI       &none          &kp LEFT  &kp DOWN      &kp UP &kp RIGHT &kp RET    &kp LG(GRAVE)
 &trans          &kp LG(Z) &kp LG(X)  &kp LG(C)      &kp LG(V)      &none          &kp LG(N) &none         &none  &kp GT    &to WINDOW &trans
                     &sk LGUI &to DEFAULT &trans       &trans  &mo CONFIG &sk LALT
                         >;
@@ -127,7 +127,7 @@
                 mod_move_gui_layer {
                         bindings = <
 &kp LG(TAB)     &kp LG(ESC) &kp LG(W)  &kp LS(LG(N3)) &kp LS(LG(N4)) &kp LG(T)   &kp LG(CARET) &kp LS(LG(U))  &none     &none         &kp LG(BSPC) &trans
-&kp LG(LS(TAB)) &kp LG(A)   &sk LCTRL  &sk LALT       &sk LGUI       &none       &kp LG(LEFT)  &kp LG(DOWN)   &kp LG(UP) &kp LG(RIGHT) &kp LG(RET)  &kp LG(GRAVE)
+&trans          &kp LG(A)   &sk LCTRL  &sk LALT       &sk LGUI       &none       &kp LG(LEFT)  &kp LG(DOWN)   &kp LG(UP) &kp LG(RIGHT) &kp LG(RET)  &kp LG(GRAVE)
 &trans          &kp LG(Z)   &kp LG(X)  &kp LG(C)      &kp LG(V)      &none       &kp LG(N)     &none          &none     &kp LG(GT)    &to WINDOW   &trans
                     &sk LGUI &to DEFAULT &trans       &trans  &mo CONFIG &sk LALT
                         >;
