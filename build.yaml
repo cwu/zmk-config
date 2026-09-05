@@ -19,6 +19,9 @@
 include:
   - board: nice_nano/nrf52840/zmk
     shield: corne_left
+    # ZMK Studio talks to the central half only; the snippet adds the USB CDC
+    # ACM transport and keeps all behaviors available for Studio to offer.
+    snippet: studio-rpc-usb-uart
     artifact-name: corne_left-nice_nano_v2-zmk
   - board: nice_nano/nrf52840/zmk
     shield: corne_right
